@@ -1,5 +1,8 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
+import { SERVICES, serviceSlug } from "./lib/content/services-data";
+import { PRICING_PLANS, PRICING_FAQ_UPDATES } from "./lib/content/pricing-data";
+import { CASE_STUDIES, lexicalParagraph } from "./lib/content/case-studies-data";
 
 async function seed() {
   console.log("[seed] initializing payload...");
@@ -13,164 +16,18 @@ async function seed() {
     return;
   }
 
-  const services = [
-    {
-      title: "Meta Ads",
-      category: "Performance Marketing",
-      shortDescription:
-        "Facebook and Instagram campaigns built around your actual CAC target, not just impressions.",
-    },
-    {
-      title: "Google Ads",
-      category: "Performance Marketing",
-      shortDescription: "Search and Shopping campaigns that catch people already looking to buy.",
-    },
-    {
-      title: "SEO",
-      category: "SEO & Local",
-      shortDescription:
-        "Rank for the searches your buyers actually type, not just traffic-volume keywords.",
-    },
-    {
-      title: "Local SEO",
-      category: "SEO & Local",
-      shortDescription: "Google Business Profile and local-pack optimization for “near me” searches.",
-    },
-    {
-      title: "Website Development",
-      category: "Web & Landing Pages",
-      shortDescription: "Fast, conversion-built sites — not just good-looking ones.",
-    },
-    {
-      title: "Landing Pages",
-      category: "Web & Landing Pages",
-      shortDescription: "Single-purpose pages built to convert one specific offer.",
-    },
-    {
-      title: "Content Marketing",
-      category: "Content & Social",
-      shortDescription: "Content that ranks and gets shared, tied to what you actually sell.",
-    },
-    {
-      title: "Social Media Management",
-      category: "Content & Social",
-      shortDescription: "Consistent posting and community management that builds a real audience.",
-    },
-    {
-      title: "Email Marketing",
-      category: "Content & Social",
-      shortDescription: "Lifecycle and campaign email that turns subscribers into repeat buyers.",
-    },
-    {
-      title: "Conversion Rate Optimization",
-      category: "Automation & CRO",
-      shortDescription: "Turn more of your existing traffic into leads — before you spend more on ads.",
-    },
-    {
-      title: "Marketing Automation",
-      category: "Automation & CRO",
-      shortDescription: "Follow-up sequences and lead routing that run without you.",
-    },
-    {
-      title: "AI Automation",
-      category: "Automation & CRO",
-      shortDescription: "AI-powered workflows for lead qualification, reporting, and follow-up.",
-    },
-    {
-      title: "Analytics",
-      category: "Automation & CRO",
-      shortDescription: "Dashboards that show CAC, ROAS, and CPL — not vanity metrics.",
-    },
-    {
-      title: "Brand Strategy",
-      category: "Brand & Strategy",
-      shortDescription: "Positioning and messaging that makes the rest of this work harder.",
-    },
-  ] as const;
 
-  for (const [i, s] of services.entries()) {
+
+  for (const [i, s] of SERVICES.entries()) {
     await payload.create({
       collection: "services",
-      data: { ...s, slug: s.title.toLowerCase().replace(/\s+/g, "-"), order: i },
+      data: { ...s, slug: serviceSlug(s.title), order: i },
     });
   }
 
-  await payload.create({
-    collection: "pricing",
-    data: {
-      planName: "Liftoff",
-      tierLabel: "Get discovered",
-      price: 14999,
-      currency: "INR",
-      billingPeriod: "Monthly",
-      priceNote: "+ applicable taxes",
-      features: [
-        { label: "10 reels / month" },
-        { label: "5 static creatives" },
-        { label: "Captions" },
-        { label: "Basic posting / content calendar" },
-        { label: "Basic Instagram profile optimization" },
-        { label: "Monthly performance summary" },
-      ],
-      popular: false,
-      ctaLabel: "Get Started",
-      order: 0,
-    },
-  });
-
-  await payload.create({
-    collection: "pricing",
-    data: {
-      planName: "Ascent",
-      tierLabel: "Build momentum",
-      price: 21999,
-      currency: "INR",
-      billingPeriod: "Monthly",
-      priceNote: "+ applicable taxes",
-      features: [
-        { label: "12 reels / month" },
-        { label: "8 static creatives" },
-        { label: "Content calendar" },
-        { label: "Captions & scripts" },
-        { label: "Instagram optimization" },
-        { label: "Google Business Profile support" },
-        { label: "Basic Meta Ads setup & management" },
-        { label: "Weekly reporting" },
-      ],
-      adSpendNote:
-        "Fee covers Meta ad spend up to ₹15,000/mo. Beyond that, +12% of spend. Ad spend itself is billed separately, paid directly to Meta.",
-      popular: true,
-      ctaLabel: "Get Started",
-      order: 1,
-    },
-  });
-
-  await payload.create({
-    collection: "pricing",
-    data: {
-      planName: "Apex",
-      tierLabel: "Own the market",
-      price: 27999,
-      currency: "INR",
-      billingPeriod: "Monthly",
-      priceNote: "+ applicable taxes",
-      features: [
-        { label: "18 reels / month" },
-        { label: "12 static creatives" },
-        { label: "Full content calendar" },
-        { label: "Scripts & captions" },
-        { label: "Instagram + GBP management" },
-        { label: "Meta Ads optimization" },
-        { label: "Offer / funnel planning" },
-        { label: "Weekly performance review" },
-      ],
-      adSpendNote:
-        "Fee covers Meta ad spend up to ₹40,000/mo. Beyond that, +12% of spend. Ad spend itself is billed separately, paid directly to Meta.",
-      popular: false,
-      ctaLabel: "Get Started",
-      order: 2,
-    },
-  });
+  for (const plan of PRICING_PLANS) {
+    await payload.create({ collection: "pricing", data: plan });
+  }
 
   const faqs = [
     {
@@ -206,7 +63,8 @@ async function seed() {
   ];
 
   for (const [i, f] of faqs.entries()) {
-    await payload.create({ collection: "faqs", data: { ...f, order: i } });
+    const updated = PRICING_FAQ_UPDATES.find((u) => u.question === f.question);
+    await payload.create({ collection: "faqs", data: { ...f, ...updated, order: i } });
   }
 
   const testimonials = [
@@ -240,44 +98,16 @@ async function seed() {
     await payload.create({ collection: "testimonials", data: t });
   }
 
-  const caseStudies = [
-    {
-      title: "Rebuilding a Skincare Brand's Meta Ads Funnel",
-      slug: "d2c-skincare-meta-ads-funnel",
-      client: "D2C Skincare Brand (illustrative)",
-      industry: "Ecommerce",
-      results: [
-        { stat: "2–4x", label: "Typical ROAS range" },
-        { stat: "30–50%", label: "Typical CPL reduction" },
-      ],
-      sampleData: true,
-    },
-    {
-      title: "Winning Local Search for a Multi-Location Business",
-      slug: "local-search-multi-location",
-      client: "Local Restaurant Group (illustrative)",
-      industry: "Local Business",
-      results: [
-        { stat: "Top 3", label: "Typical local-pack ranking" },
-        { stat: "2–3x", label: "Typical lead volume increase" },
-      ],
-      sampleData: true,
-    },
-    {
-      title: "Building a Lead Engine for a Coaching Business",
-      slug: "coaching-lead-engine",
-      client: "Coaching Business (illustrative)",
-      industry: "Coaching & Consulting",
-      results: [
-        { stat: "₹150–300", label: "Typical CPL range" },
-        { stat: "3x", label: "Typical lead volume growth" },
-      ],
-      sampleData: true,
-    },
-  ];
-
-  for (const c of caseStudies) {
-    await payload.create({ collection: "case-studies", data: c });
+  for (const c of CASE_STUDIES) {
+    await payload.create({
+      collection: "case-studies",
+      data: {
+        ...c,
+        challenge: lexicalParagraph(c.challenge),
+        strategy: lexicalParagraph(c.strategy),
+        sampleData: true,
+      },
+    });
   }
 
   await payload.updateGlobal({

@@ -5,6 +5,18 @@ import { GlassPanel } from "@/components/ui/GlassPanel";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { SERVICE_INTERESTS as CATEGORY_ORDER, SERVICE_BLURBS as CATEGORY_BLURB } from "@/lib/content/plan-options";
 
+const NUMBER_WORDS = [
+  "Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten",
+  "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen",
+];
+const TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+
+function countInWords(n: number): string {
+  if (n < 20) return NUMBER_WORDS[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? "-" + NUMBER_WORDS[n % 10].toLowerCase() : "");
+  return String(n);
+}
+
 export async function Services() {
   const payload = await getPayloadClient();
   const { docs } = await payload.find({
@@ -25,7 +37,7 @@ export async function Services() {
         <SectionHeading
           eyebrow="What we do"
           title="Every channel, one CAC target"
-          description="Fourteen services, six disciplines — picked and sequenced around your numbers, not sold as a bundle."
+          description={`${countInWords(grouped.reduce((n, g) => n + g.services.length, 0))} services, ${countInWords(grouped.length).toLowerCase()} disciplines — picked and sequenced around your numbers, not sold as a bundle.`}
         />
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {grouped.map((g, i) => (

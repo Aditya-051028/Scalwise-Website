@@ -5,6 +5,18 @@ import { Reveal } from "@/components/motion/Reveal";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import type { CaseStudy } from "@/payload-types";
 
+// Flattens a Lexical rich-text value to plain text (the cards only need short sentences).
+function plainText(value: unknown): string {
+  const walk = (node: unknown): string => {
+    if (!node || typeof node !== "object") return "";
+    const n = node as { text?: string; children?: unknown[]; root?: unknown };
+    if (typeof n.text === "string") return n.text;
+    if (n.root) return walk(n.root);
+    return (n.children ?? []).map(walk).join(" ");
+  };
+  return walk(value).replace(/\s+/g, " ").trim();
+}
+
 export function ProofGrid({ caseStudies }: { caseStudies: CaseStudy[] }) {
   const industries = useMemo(() => {
     const unique = new Set(
@@ -45,17 +57,55 @@ export function ProofGrid({ caseStudies }: { caseStudies: CaseStudy[] }) {
                   {study.industry}
                 </span>
                 {study.sampleData ? (
-                  <span className="shrink-0 rounded-full border border-neon/40 bg-neon/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-neon">
-                    Sample
+                  <span
+                    title="Illustrative example based on typical results for this industry, not a specific client"
+                    className="shrink-0 rounded-full border border-neon/40 bg-neon/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-neon"
+                  >
+                    Illustrative
                   </span>
-                ) : null}
+                ) : (
+                  <span className="shrink-0 rounded-full border border-neon bg-neon px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wide text-void">
+                    Client result
+                  </span>
+                )}
               </div>
-              <h3 className="mt-4 font-display text-lg font-bold text-paper">{study.title}</h3>
-              <div className="mt-6 flex flex-1 items-end gap-6">
+              <h3 className="mt-4 font-display text-lg font-bold leading-snug text-paper">
+                {study.title}
+              </h3>
+              {study.client ? (
+                <p className="mt-2 font-mono text-[10.5px] uppercase tracking-wide text-lavender/60">
+                  {study.client}
+                </p>
+              ) : null}
+
+              {plainText(study.challenge) || plainText(study.strategy) ? (
+                <dl className="mb-6 mt-5 space-y-3 text-[13px] leading-relaxed">
+                  {plainText(study.challenge) ? (
+                    <div>
+                      <dt className="font-mono text-[10px] uppercase tracking-wide text-neon">
+                        The problem
+                      </dt>
+                      <dd className="mt-0.5 text-lavender">{plainText(study.challenge)}</dd>
+                    </div>
+                  ) : null}
+                  {plainText(study.strategy) ? (
+                    <div>
+                      <dt className="font-mono text-[10px] uppercase tracking-wide text-neon">
+                        What we did
+                      </dt>
+                      <dd className="mt-0.5 text-lavender">{plainText(study.strategy)}</dd>
+                    </div>
+                  ) : null}
+                </dl>
+              ) : null}
+
+              <div className="mt-auto grid grid-cols-3 gap-3 border-t border-line pt-5">
                 {study.results?.map((r) => (
                   <div key={r.id ?? r.label}>
-                    <div className="font-display text-2xl font-bold text-neon">{r.stat}</div>
-                    <div className="mt-1 font-mono text-[10px] uppercase tracking-wide text-lavender">
+                    <div className="whitespace-nowrap font-display text-xl font-bold text-neon xl:text-2xl">
+                      {r.stat}
+                    </div>
+                    <div className="mt-1 font-mono text-[9.5px] uppercase leading-snug tracking-wide text-lavender">
                       {r.label}
                     </div>
                   </div>
