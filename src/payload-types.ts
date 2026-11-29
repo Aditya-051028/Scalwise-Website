@@ -241,8 +241,7 @@ export interface Lead {
         | 'Brand & Strategy'
       )[]
     | null;
-  monthlyAdBudget?:
-    ('Not yet spending' | 'Under ₹50,000' | '₹50,000 – ₹2,00,000' | '₹2,00,000 – ₹5,00,000' | '₹5,00,000+') | null;
+  monthlyAdBudget?: ('Not yet spending' | 'Under $1,000' | '$1,000 – $3,000' | '$3,000 – $10,000' | '$10,000+') | null;
   message?: string | null;
   preferredContactMethod?: ('Email' | 'Phone' | 'WhatsApp') | null;
   status?: ('New' | 'Contacted' | 'Qualified' | 'Won' | 'Lost') | null;
