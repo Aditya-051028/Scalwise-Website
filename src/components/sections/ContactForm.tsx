@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Button } from "@/components/ui/Button";
 import { FloatingLabelInput } from "@/components/ui/FloatingLabelInput";
@@ -43,6 +43,22 @@ export function ContactForm() {
   const [form, setForm] = useState<FormState>(initialState);
   const [status, setStatus] = useState<Status>("idle");
   const { website, setWebsite, formRenderedAt } = useHoneypot();
+  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+
+  // Pricing cards link to #plan-<Name>. Pick that up, scroll to the form and
+  // remember the plan so the enquiry says which plan the visitor clicked.
+  useEffect(() => {
+    function readPlanFromHash() {
+      const match = window.location.hash.match(/^#plan-(.+)$/);
+      if (!match) return;
+      setSelectedPlan(decodeURIComponent(match[1]));
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      history.replaceState(null, "", "#contact");
+    }
+    readPlanFromHash();
+    window.addEventListener("hashchange", readPlanFromHash);
+    return () => window.removeEventListener("hashchange", readPlanFromHash);
+  }, []);
 
   function toggleService(service: string) {
     setForm((prev) => ({
@@ -72,7 +88,10 @@ export function ContactForm() {
             ? form.interestedServices
             : undefined,
           monthlyAdBudget: form.monthlyAdBudget || undefined,
-          message: form.message || undefined,
+          message:
+            [selectedPlan ? `Interested plan: ${selectedPlan}` : "", form.message]
+              .filter(Boolean)
+              .join("\n\n") || undefined,
           preferredContactMethod: form.preferredContactMethod,
           website,
           formRenderedAt,
@@ -84,6 +103,7 @@ export function ContactForm() {
 
       setStatus("success");
       setForm(initialState);
+      setSelectedPlan(null);
     } catch {
       setStatus("error");
     }
@@ -104,6 +124,23 @@ export function ContactForm() {
     <GlassPanel className="p-6 sm:p-8">
       <form onSubmit={handleSubmit} className="space-y-6">
         <HoneypotField value={website} onChange={setWebsite} />
+        {selectedPlan ? (
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-neon/40 bg-neon/[0.07] px-4 py-3">
+            <p className="text-sm text-paper">
+              <span className="font-mono text-[11px] uppercase tracking-wide text-neon">
+                Plan
+              </span>{" "}
+              <span className="ml-2 font-medium">{selectedPlan}</span>
+            </p>
+            <button
+              type="button"
+              onClick={() => setSelectedPlan(null)}
+              className="font-mono text-[11px] uppercase tracking-wide text-lavender hover:text-neon"
+            >
+              Remove
+            </button>
+          </div>
+        ) : null}
         <div className="grid gap-5 sm:grid-cols-2">
           <FloatingLabelInput
             label="Your name *"

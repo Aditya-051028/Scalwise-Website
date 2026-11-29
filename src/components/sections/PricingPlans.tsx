@@ -94,7 +94,7 @@ export function PricingPlans({ plans }: { plans: Pricing[] }) {
               ) : null}
 
               <Button
-                href="#contact"
+                href={`#plan-${encodeURIComponent(plan.planName)}`}
                 variant={plan.popular ? "primary" : "secondary"}
                 className="mt-6 w-full"
               >
