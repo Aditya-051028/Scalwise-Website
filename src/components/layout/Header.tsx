@@ -10,7 +10,6 @@ const NAV_LINKS = [
   { label: "Results", href: "/#proof" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Products", href: "/products" },
 ];
 
 export function Header() {
@@ -55,12 +54,6 @@ export function Header() {
               </Link>
             ))}
           </nav>
-          <Link
-            href="/products"
-            className="hidden font-mono text-xs uppercase tracking-wide text-lavender transition-colors duration-200 hover:text-paper sm:block lg:hidden"
-          >
-            Products
-          </Link>
           <div className="hidden sm:block">
             <Button href="/#contact" variant="secondary">
               Get Your Growth Plan

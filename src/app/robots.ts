@@ -6,8 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Admin, API and post-purchase pages are not meant for search results.
-      disallow: ["/admin", "/api/", "/products/ai-cashflow/success", "/products/ai-cashflow/thank-you"],
+      // Admin and API routes are not meant for search results.
+      disallow: ["/admin", "/api/"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

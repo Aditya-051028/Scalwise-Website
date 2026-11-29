@@ -13,7 +13,7 @@ const LINKS = [
   { label: "Services", href: "/#services" },
   { label: "Results", href: "/#proof" },
   { label: "Pricing", href: "/#pricing" },
-  { label: "Products", href: "/products" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export default function NotFound() {

@@ -8,7 +8,6 @@ const EXPLORE_LINKS = [
   { label: "Industries", href: "/#industries" },
   { label: "Process", href: "/#process" },
   { label: "Pricing", href: "/#pricing" },
-  { label: "Products", href: "/products" },
 ];
 
 const COMPANY_LINKS = [
