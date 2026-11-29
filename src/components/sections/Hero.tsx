@@ -24,21 +24,21 @@ export function Hero() {
             Performance Marketing · Local SEO · Content
           </motion.p>
 
-          <motion.h1
-            variants={fadeUp}
+          {/* Headline and intro render visible from the server (no entrance fade) so
+              they paint immediately: they are the page's main content for Google. */}
+          <h1
             className="max-w-xl text-[2.75rem] leading-[1.05] font-bold text-paper sm:text-[3.25rem] lg:text-[4rem] xl:text-[4.75rem]"
           >
             Scale <span className="text-neon">smarter</span>, not louder.
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            variants={fadeUp}
+          <p
             className="mt-6 max-w-md text-[16px] leading-relaxed text-lavender sm:text-lg"
           >
             Scalwise Media turns ad spend and content into predictable growth for
             local and D2C brands — performance ads, GBP/local SEO, and content
             built around one goal: leads you can count.
-          </motion.p>
+          </p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-4">
             <Button href="#contact" variant="primary">

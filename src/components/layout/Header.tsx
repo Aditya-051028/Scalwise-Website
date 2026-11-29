@@ -5,6 +5,14 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { useScrolled } from "@/lib/hooks/use-scrolled";
 
+const NAV_LINKS = [
+  { label: "Services", href: "/#services" },
+  { label: "Results", href: "/#proof" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "Products", href: "/products" },
+];
+
 export function Header() {
   const scrolled = useScrolled();
 
@@ -36,9 +44,20 @@ export function Header() {
           </span>
         </Link>
         <div className="flex items-center gap-6">
+          <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="font-mono text-xs uppercase tracking-wide text-lavender transition-colors duration-200 hover:text-paper"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
           <Link
             href="/products"
-            className="hidden font-mono text-xs uppercase tracking-wide text-lavender transition-colors duration-200 hover:text-paper sm:block"
+            className="hidden font-mono text-xs uppercase tracking-wide text-lavender transition-colors duration-200 hover:text-paper sm:block lg:hidden"
           >
             Products
           </Link>

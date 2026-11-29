@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { KineticGrid } from "@/components/effects/KineticGrid";
@@ -68,6 +69,17 @@ export default async function AiCashflowPage() {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: "https://scalwise.online" },
+            { "@type": "ListItem", position: 2, name: "Products", item: "https://scalwise.online/products" },
+            { "@type": "ListItem", position: 3, name: "AI Cashflow", item: PAGE_URL },
+          ],
+        }}
+      />
       <KineticGrid className="z-0" />
       <PageViewTracker event="ebook_product_view" />
       <Header />
@@ -80,7 +92,7 @@ export default async function AiCashflowPage() {
             currency={currency}
             checkoutUrl={checkoutUrl}
             active={active}
-            coverUrl={cover?.url ?? "/ai-cashflow/book-mockup-cover.png"}
+            coverUrl={cover?.url ?? "/ai-cashflow/book-mockup-cover.webp"}
             coverAlt={cover?.alt ?? "AI Cashflow ebook cover"}
           />
           <ProblemSection />

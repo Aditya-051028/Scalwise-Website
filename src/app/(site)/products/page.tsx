@@ -10,6 +10,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { getPayloadClient } from "@/lib/payload";
 import { PageViewTracker } from "@/components/sections/ai-cashflow/PageViewTracker";
 import { PriceTag } from "@/components/sections/ai-cashflow/PriceTag";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   title: "E-Books",
   description:
     "Practical digital playbooks from Scalwise Media, built to help you turn ideas into action.",
+  alternates: { canonical: "/products" },
 };
 
 export default async function ProductsPage() {
@@ -35,7 +37,9 @@ export default async function ProductsPage() {
       <div className="relative z-10 flex flex-1 flex-col">
         <main className="flex-1 px-6 py-24 md:px-12 md:py-32">
           <div className="mx-auto max-w-7xl">
+            <Breadcrumbs items={[{ name: "Products", href: "/products" }]} />
             <SectionHeading
+              as="h1"
               eyebrow="Products"
               title="E-Books That Help You Build, Create & Grow"
               description="Practical digital playbooks built to help you turn ideas into action."

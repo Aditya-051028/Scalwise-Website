@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "../globals.css";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, DEFAULT_OG_IMAGE } from "@/lib/seo/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
@@ -21,12 +22,28 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Scalwise Media | Scale Smarter",
+    default: "Scalwise Media | Performance Marketing Agency for US Brands",
     template: "%s | Scalwise Media",
   },
-  description:
-    "Scalwise Media turns ad spend and content into predictable growth for local and D2C brands — through performance ads, GBP/local SEO, and content that actually converts.",
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: "Scalwise Media | Performance Marketing Agency for US Brands",
+    description: SITE_DESCRIPTION,
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "Scalwise Media" }],
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Scalwise Media | Performance Marketing Agency for US Brands",
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 export const viewport: Viewport = {

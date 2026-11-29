@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { RichText } from "@payloadcms/richtext-lexical/react";
@@ -33,6 +34,7 @@ export async function generateMetadata({
   return {
     title: product.title,
     description: product.shortDescription ?? undefined,
+    alternates: { canonical: `/products/${product.slug}` },
   };
 }
 
@@ -48,6 +50,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="relative z-10 flex flex-1 flex-col">
         <main className="flex-1 px-6 py-24 md:px-12 md:py-32">
           <div className="mx-auto max-w-3xl">
+            <Breadcrumbs
+              items={[
+                { name: "Products", href: "/products" },
+                { name: product.title, href: `/products/${product.slug}` },
+              ]}
+            />
             <Reveal>
               <Link href="/products" className="font-mono text-xs text-lavender hover:text-neon">
                 ← All products

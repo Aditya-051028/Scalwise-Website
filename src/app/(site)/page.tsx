@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Divider } from "@/components/ui/Divider";
@@ -14,12 +15,41 @@ import { PricingSection } from "@/components/sections/PricingSection";
 import { CustomQuoteSection } from "@/components/sections/CustomQuoteSection";
 import { FAQ } from "@/components/sections/FAQ";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/seo/site";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "@id": `${SITE_URL}/#organization`,
+          name: SITE_NAME,
+          url: SITE_URL,
+          logo: `${SITE_URL}/brand/scalwise-icon.svg`,
+          image: `${SITE_URL}/opengraph-image.png`,
+          description: SITE_DESCRIPTION,
+          email: "aditya@scalwise.online",
+          areaServed: [{ "@type": "Country", name: "United States" }],
+          knowsAbout: [
+            "Performance marketing",
+            "Meta Ads",
+            "Google Ads",
+            "UGC ads",
+            "Short-form video",
+            "Local SEO",
+            "Content marketing",
+          ],
+        }}
+      />
       <KineticGrid className="z-0" />
       <Header />
       <div className="relative z-10 flex flex-1 flex-col">

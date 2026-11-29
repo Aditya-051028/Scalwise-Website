@@ -6,12 +6,12 @@ import { Reveal } from "@/components/motion/Reveal";
 // Real pages from the actual PDF (not mockups/invented screenshots), chosen to
 // show the cover, the book's structure, and four of its core systems.
 const PREVIEW_PAGES = [
-  { src: "/ai-cashflow/cover.png", alt: "AI Cashflow ebook cover" },
-  { src: "/ai-cashflow/preview-whats-inside.png", alt: "AI Cashflow table of contents" },
-  { src: "/ai-cashflow/preview-income-models.png", alt: "15 AI Income Models chapter page" },
-  { src: "/ai-cashflow/preview-content-engine.png", alt: "The AI Content Engine chapter page" },
-  { src: "/ai-cashflow/preview-operating-system.png", alt: "The AI Cashflow Operating System page" },
-  { src: "/ai-cashflow/preview-prompt-pack.png", alt: "The 100-Prompt Pack bonus page" },
+  { src: "/ai-cashflow/cover.webp", alt: "AI Cashflow ebook cover" },
+  { src: "/ai-cashflow/preview-whats-inside.webp", alt: "AI Cashflow table of contents" },
+  { src: "/ai-cashflow/preview-income-models.webp", alt: "15 AI Income Models chapter page" },
+  { src: "/ai-cashflow/preview-content-engine.webp", alt: "The AI Content Engine chapter page" },
+  { src: "/ai-cashflow/preview-operating-system.webp", alt: "The AI Cashflow Operating System page" },
+  { src: "/ai-cashflow/preview-prompt-pack.webp", alt: "The 100-Prompt Pack bonus page" },
 ] as const;
 
 export function ProductPreview() {

@@ -1,6 +1,7 @@
 import { getPayloadClient } from "@/lib/payload";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FAQAccordion } from "./FAQAccordion";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export async function FAQ() {
   const payload = await getPayloadClient();
@@ -13,6 +14,19 @@ export async function FAQ() {
         <div className="mt-12">
           <FAQAccordion items={docs} />
         </div>
+        {docs.length ? (
+          <JsonLd
+            data={{
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: docs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            }}
+          />
+        ) : null}
       </div>
     </section>
   );

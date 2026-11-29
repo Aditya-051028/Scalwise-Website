@@ -14,7 +14,7 @@ export function StaticMark() {
         width={320}
         height={320}
         priority
-        className="relative w-[55%] max-w-[280px] animate-float drop-shadow-[0_0_60px_rgba(212,255,61,0.2)]"
+        className="relative w-[55%] max-w-[280px] animate-float md:drop-shadow-[0_0_60px_rgba(212,255,61,0.2)]"
       />
     </div>
   );

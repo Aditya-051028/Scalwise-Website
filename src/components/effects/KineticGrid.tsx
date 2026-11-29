@@ -279,11 +279,33 @@ export function KineticGrid({ className = "" }: { className?: string }) {
       settledRef.current = false;
     };
 
-    window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("click", onClick);
-    rafRef.current = requestAnimationFrame(animate);
+    // Start only once the page has loaded and the browser is idle, so the grid
+    // never competes with the first paint (it is purely decorative).
+    let cancelled = false;
+    let idleHandle: number | undefined;
+    const start = () => {
+      if (cancelled) return;
+      window.addEventListener("mousemove", onMouseMove);
+      window.addEventListener("click", onClick);
+      rafRef.current = requestAnimationFrame(animate);
+    };
+    const scheduleStart = () => {
+      if ("requestIdleCallback" in window) {
+        idleHandle = window.requestIdleCallback(start, { timeout: 2500 });
+      } else {
+        idleHandle = globalThis.setTimeout(start, 1200) as unknown as number;
+      }
+    };
+    if (document.readyState === "complete") scheduleStart();
+    else window.addEventListener("load", scheduleStart, { once: true });
 
     return () => {
+      cancelled = true;
+      window.removeEventListener("load", scheduleStart);
+      if (idleHandle !== undefined) {
+        if ("cancelIdleCallback" in window) window.cancelIdleCallback(idleHandle);
+        else globalThis.clearTimeout(idleHandle);
+      }
       window.removeEventListener("resize", setSize);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("click", onClick);
