@@ -11,10 +11,10 @@ export const BUSINESS_TYPES = [
 
 export const AD_BUDGETS = [
   "Not yet spending",
-  "Under ₹50,000",
-  "₹50,000 – ₹2,00,000",
-  "₹2,00,000 – ₹5,00,000",
-  "₹5,00,000+",
+  "Under $1,000",
+  "$1,000 – $3,000",
+  "$3,000 – $10,000",
+  "$10,000+",
 ] as const;
 
 export const CONTACT_METHODS = ["Email", "Phone", "WhatsApp"] as const;
