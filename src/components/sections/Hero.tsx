@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { PRIMARY_CTA } from "@/lib/content/cta";
 import { Button } from "@/components/ui/Button";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { HeroSceneLoader } from "@/components/three/HeroSceneLoader";
@@ -42,7 +43,7 @@ export function Hero() {
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-4">
             <Button href="#contact" variant="primary">
-              Get Your Growth Plan
+              {PRIMARY_CTA}
             </Button>
             <Button href="#proof" variant="secondary">
               See Our Work

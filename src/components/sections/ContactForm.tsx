@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Button } from "@/components/ui/Button";
+import { PRIMARY_CTA } from "@/lib/content/cta";
 import { FloatingLabelInput } from "@/components/ui/FloatingLabelInput";
 import { FloatingLabelTextarea } from "@/components/ui/FloatingLabelTextarea";
 import { FloatingLabelSelect } from "@/components/ui/FloatingLabelSelect";
@@ -237,6 +238,14 @@ export function ContactForm() {
           onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
         />
 
+        <p className="flex items-start gap-2 text-[13px] leading-relaxed text-lavender">
+          <span aria-hidden className="text-neon">🔒</span>
+          <span>
+            Your details are only used to reply to you. We never sell your data or send
+            you spam.
+          </span>
+        </p>
+
         {status === "error" ? (
           <p role="alert" className="text-sm text-[#FF8A8A]">
             Something went wrong — try again, or email us directly.
@@ -249,7 +258,7 @@ export function ContactForm() {
           disabled={status === "submitting"}
           className="w-full sm:w-auto"
         >
-          {status === "submitting" ? "Sending…" : "Send it over"}
+          {status === "submitting" ? "Sending…" : PRIMARY_CTA}
         </Button>
       </form>
     </GlassPanel>

@@ -3,6 +3,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ProofGrid } from "./ProofGrid";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
+import { PRIMARY_CTA } from "@/lib/content/cta";
 
 export async function Proof() {
   const payload = await getPayloadClient();
@@ -21,7 +22,7 @@ export async function Proof() {
           <p className="text-[15px] text-paper">
             Want a plan built around numbers like these for your business?
           </p>
-          <Button href="#contact">Book a Free Strategy Call</Button>
+          <Button href="#contact">{PRIMARY_CTA}</Button>
         </Reveal>
       </div>
     </section>

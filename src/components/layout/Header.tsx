@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { PRIMARY_CTA } from "@/lib/content/cta";
 import { useScrolled } from "@/lib/hooks/use-scrolled";
 
 const NAV_LINKS = [
@@ -56,7 +57,7 @@ export function Header() {
           </nav>
           <div className="hidden sm:block">
             <Button href="/#contact" variant="secondary">
-              Get Your Growth Plan
+              {PRIMARY_CTA}
             </Button>
           </div>
         </div>

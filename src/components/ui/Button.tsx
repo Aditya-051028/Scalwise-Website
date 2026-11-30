@@ -21,7 +21,8 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary: "btn-glow bg-neon text-void hover:shadow-glow-neon",
-  secondary: "border border-line text-paper hover:border-neon hover:text-neon",
+  secondary:
+    "border border-neon/70 bg-neon/[0.08] text-paper hover:border-neon hover:bg-neon hover:text-void",
 };
 
 export function Button({

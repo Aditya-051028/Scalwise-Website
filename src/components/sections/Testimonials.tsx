@@ -5,7 +5,15 @@ import { GlassPanel } from "@/components/ui/GlassPanel";
 
 export async function Testimonials() {
   const payload = await getPayloadClient();
-  const { docs } = await payload.find({ collection: "testimonials", limit: 20 });
+  // Only real client quotes are shown. Sample (placeholder) testimonials stay in the
+  // admin for reference but never render as if they were genuine reviews; with no
+  // real ones yet, the whole section is hidden.
+  const { docs } = await payload.find({
+    collection: "testimonials",
+    where: { or: [{ sampleData: { equals: false } }, { sampleData: { exists: false } }] },
+    limit: 20,
+  });
+  if (docs.length === 0) return null;
 
   return (
     <section id="testimonials" className="px-6 py-24 md:px-12 md:py-32">
@@ -25,11 +33,6 @@ export async function Testimonials() {
                       <span key={idx}>★</span>
                     ))}
                   </div>
-                  {t.sampleData ? (
-                    <span className="rounded-full border border-neon/40 bg-neon/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wide text-neon">
-                      Sample
-                    </span>
-                  ) : null}
                 </div>
                 <p className="mt-5 flex-1 text-[15px] leading-relaxed text-paper">
                   “{t.quote}”

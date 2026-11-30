@@ -1,5 +1,6 @@
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Button } from "@/components/ui/Button";
+import { PRIMARY_CTA } from "@/lib/content/cta";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { Reveal } from "@/components/motion/Reveal";
 import type { Pricing } from "@/payload-types";
@@ -98,7 +99,7 @@ export function PricingPlans({ plans }: { plans: Pricing[] }) {
                 variant={plan.popular ? "primary" : "secondary"}
                 className="mt-6 w-full"
               >
-                {plan.ctaLabel || "Get Started"}
+                {PRIMARY_CTA}
               </Button>
             </GlassPanel>
           </TiltCard>

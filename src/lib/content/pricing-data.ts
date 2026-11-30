@@ -18,7 +18,7 @@ export const PRICING_PLANS = [
     ],
     adSpendNote: null,
     popular: false,
-    ctaLabel: "Inquire Now",
+    ctaLabel: "Book a Free Strategy Call",
     order: 0,
   },
   {
@@ -62,7 +62,7 @@ export const PRICING_PLANS = [
     adSpendNote:
       "Covers management of up to $10,000/mo in Meta ad spend. Beyond that, 12% of spend. Ad spend is paid directly to Meta, never marked up.",
     popular: false,
-    ctaLabel: "Inquire Now",
+    ctaLabel: "Book a Free Strategy Call",
     order: 2,
   },
 ];

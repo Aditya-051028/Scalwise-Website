@@ -25,7 +25,7 @@ export async function ContactSection() {
         <SectionHeading
           eyebrow="Get started"
           title="Tell us about your business"
-          description="No generic pitch back — we'll look at what you send and tell you plainly if we're a fit."
+          description="Pick a plan or tell us what you need. We'll review it and reply within one business day to set up your free strategy call, and tell you plainly if we're a fit."
           align="center"
         />
 

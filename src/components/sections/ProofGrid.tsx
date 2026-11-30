@@ -78,28 +78,8 @@ export function ProofGrid({ caseStudies }: { caseStudies: CaseStudy[] }) {
                 </p>
               ) : null}
 
-              {plainText(study.challenge) || plainText(study.strategy) ? (
-                <dl className="mb-6 mt-5 space-y-3 text-[13px] leading-relaxed">
-                  {plainText(study.challenge) ? (
-                    <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-wide text-neon">
-                        The problem
-                      </dt>
-                      <dd className="mt-0.5 text-lavender">{plainText(study.challenge)}</dd>
-                    </div>
-                  ) : null}
-                  {plainText(study.strategy) ? (
-                    <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-wide text-neon">
-                        What we did
-                      </dt>
-                      <dd className="mt-0.5 text-lavender">{plainText(study.strategy)}</dd>
-                    </div>
-                  ) : null}
-                </dl>
-              ) : null}
-
-              <div className="mt-auto grid grid-cols-3 gap-3 border-t border-line pt-5">
+              {/* Outcome numbers first; the longer story sits behind a toggle. */}
+              <div className="mt-5 grid grid-cols-3 gap-3 rounded-xl border border-line bg-white/[0.03] p-4">
                 {study.results?.map((r) => (
                   <div key={r.id ?? r.label}>
                     <div className="whitespace-nowrap font-display text-xl font-bold text-neon xl:text-2xl">
@@ -111,6 +91,38 @@ export function ProofGrid({ caseStudies }: { caseStudies: CaseStudy[] }) {
                   </div>
                 ))}
               </div>
+
+              {plainText(study.challenge) || plainText(study.strategy) ? (
+                <details className="group mt-auto pt-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wide text-lavender transition-colors duration-200 hover:text-neon [&::-webkit-details-marker]:hidden">
+                    How we did it
+                    <span
+                      aria-hidden
+                      className="text-neon transition-transform duration-200 group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <dl className="mt-4 space-y-3 text-[13px] leading-relaxed">
+                    {plainText(study.challenge) ? (
+                      <div>
+                        <dt className="font-mono text-[10px] uppercase tracking-wide text-neon">
+                          The problem
+                        </dt>
+                        <dd className="mt-0.5 text-lavender">{plainText(study.challenge)}</dd>
+                      </div>
+                    ) : null}
+                    {plainText(study.strategy) ? (
+                      <div>
+                        <dt className="font-mono text-[10px] uppercase tracking-wide text-neon">
+                          What we did
+                        </dt>
+                        <dd className="mt-0.5 text-lavender">{plainText(study.strategy)}</dd>
+                      </div>
+                    ) : null}
+                  </dl>
+                </details>
+              ) : null}
             </GlassPanel>
           </Reveal>
         ))}
