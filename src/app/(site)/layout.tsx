@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "../globals.css";
+import { MetaPixelHead, MetaPixelNoScript, MetaPixelRouteTracker } from "@/components/analytics/MetaPixel";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, DEFAULT_OG_IMAGE } from "@/lib/seo/site";
 
 const spaceGrotesk = Space_Grotesk({
@@ -56,8 +57,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
     >
+      <head>
+        <MetaPixelHead />
+      </head>
       <body className="min-h-svh flex flex-col bg-void text-paper">
+        <MetaPixelNoScript />
         {children}
+        <MetaPixelRouteTracker />
       </body>
     </html>
   );

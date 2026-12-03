@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { Button } from "@/components/ui/Button";
 import { PRIMARY_CTA } from "@/lib/content/cta";
+import { trackMetaEvent } from "@/lib/analytics";
 import { FloatingLabelInput } from "@/components/ui/FloatingLabelInput";
 import { FloatingLabelTextarea } from "@/components/ui/FloatingLabelTextarea";
 import { FloatingLabelSelect } from "@/components/ui/FloatingLabelSelect";
@@ -102,6 +103,8 @@ export function ContactForm() {
 
       if (!res.ok) throw new Error("Submission failed");
 
+      // Counts as a conversion in Meta Ads (Events Manager → Lead).
+      trackMetaEvent("Lead", { content_name: selectedPlan ?? "Contact form" });
       setStatus("success");
       setForm(initialState);
       setSelectedPlan(null);
